@@ -1,0 +1,260 @@
+{
+  "E1-m1": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group"
+    }
+  },
+  "E1-m2": {
+    "module": "train",
+    "args": {
+      "enc": "set",
+      "inp": "rel",
+      "width": 64,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "znorm": true
+    }
+  },
+  "E1-m3": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 64,
+      "epochs": 150,
+      "seed": 1,
+      "head": "group",
+      "film": "group"
+    }
+  },
+  "E1-m4": {
+    "module": "train",
+    "args": {
+      "enc": "set",
+      "inp": "rel",
+      "width": 64,
+      "epochs": 150,
+      "seed": 1,
+      "head": "group",
+      "film": "group",
+      "znorm": true
+    }
+  },
+  "E1-m5": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "axes": true
+    }
+  },
+  "E1-m6": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 1,
+      "head": "group",
+      "film": "group",
+      "axes": true
+    }
+  },
+  "E2-et": {
+    "module": "et",
+    "args": {
+      "split": "task",
+      "trees": 500,
+      "folds": 8
+    }
+  },
+  "E3-film_none": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "none"
+    }
+  },
+  "E3-head_task": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "task",
+      "film": "group"
+    }
+  },
+  "E3-inp_rel": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "rel",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group"
+    }
+  },
+  "E4-frac25": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "train-frac": 0.25
+    }
+  },
+  "E4-frac50": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "train-frac": 0.5
+    }
+  },
+  "E4-frac75": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "train-frac": 0.75
+    }
+  },
+  "E5-rob-frames": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "perturb": "frames:0.40"
+    }
+  },
+  "E5-rob-channels": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "perturb": "channels:0.20"
+    }
+  },
+  "E5-rob-noise": {
+    "module": "train",
+    "args": {
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 48,
+      "epochs": 120,
+      "seed": 0,
+      "head": "group",
+      "film": "group",
+      "perturb": "noise:0.05"
+    }
+  },
+  "E6-lodo-IRDS": {
+    "module": "lodo",
+    "args": {
+      "mode": "lodo",
+      "hold": "IRDS",
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 64,
+      "epochs": 60,
+      "seed": 0
+    }
+  },
+  "E6-lodo-KIMORE": {
+    "module": "lodo",
+    "args": {
+      "mode": "lodo",
+      "hold": "KIMORE",
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 64,
+      "epochs": 60,
+      "seed": 0
+    }
+  },
+  "E6-lodo-UIPRMD": {
+    "module": "lodo",
+    "args": {
+      "mode": "lodo",
+      "hold": "UIPRMD",
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 64,
+      "epochs": 60,
+      "seed": 0
+    }
+  },
+  "E7-rehab-joined": {
+    "module": "data9",
+    "args": {
+      "mode": "joined",
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 64,
+      "seed": 0
+    }
+  },
+  "E7-rehab-zero": {
+    "module": "data9",
+    "args": {
+      "mode": "zero",
+      "enc": "gcn",
+      "inp": "pt",
+      "width": 64,
+      "seed": 0
+    }
+  },
+  "E8-params": {
+    "module": "params",
+    "args": {}
+  }
+}
