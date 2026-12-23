@@ -93,6 +93,28 @@ python -m rehab.supplement.run audit
 
 相同代码、输入与环境下重复执行 `run` 可从已校验的作业继续。运行状态位于 `outputs/supplement/`。
 
+## 三种子预测头消融
+
+先完成 E1-m1、E3-head_task 和补充对照 P0。以下命令复用已有预测，按 0、2、4 三个训练种子比较协议分组、逐任务预测头和三种等容量随机分组。随机分组只改变任务到预测头的映射，保留各任务原有的输入处理和条件编码。单卡顺序执行 88 个新增作业，已有完整预测时可直接运行 report。
+
+```bash
+python -m rehab.supplement.heads check
+CUDA_VISIBLE_DEVICES=0 python -m rehab.supplement.heads run
+python -m rehab.supplement.heads report
+```
+
+分类预测在完整输出上计算 Softmax，再提取任务有效类别。按折计算指标后取任务均值，结果及分组映射保存在 `outputs/heads/`。
+
+## 配对统计与公开基准
+
+将下方路径替换为补充对照 audit 生成的任务指标文件和 Rehab-Pile 的公开集成准确率表。默认读取 `outputs/heads/tasks.csv`，可通过 `--heads` 指定其他路径。每次运行需使用新的输出目录。
+
+```bash
+python -m rehab.paired --metrics path/to/task_metrics.csv --baseline path/to/accuracy_ensemble.csv --out outputs/paired
+```
+
+`matched25.csv` 汇总与公开基准相容的 25 项任务，外部比较仅使用准确率。全体 39 项分类任务按任务等权汇总。配对结果区分按库推断和任务级符号检验，组内多重比较采用 Holm 校正。`margins.csv` 仅供探索性分析。
+
 ## 门控消融
 
 使用 E1-m1 作为共同参照。B_fixed 使用固定比例的库特异适配器，C_gate 学习混合权重，D_shared 使用共享适配器。J0 和 J1 在关节池化前分别采用序列级和关节级门控。五个分支独立训练，均不参与 S2 融合。

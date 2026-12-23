@@ -14,7 +14,7 @@ def neural_data(names):
     return {n: train.TaskInfo(str(DATA), n) for n in names}
 
 
-def p0(tasks, j, model_factory=None):
+def p0(tasks, j, model_factory=None, head_groups=None):
     from .. import train
 
     names = tuple((t for t, a in tasks.items() if j["lib"] in ("all", a.lib)))
@@ -38,7 +38,9 @@ def p0(tasks, j, model_factory=None):
             * (len(ref) // a.batch + int(len(ref) % a.batch > 1)),
             rows=key(ref.tolist()),
         )
-    _, preds = train.run_fold(info, a, k, a.seed, None, model_factory=model_factory)
+    _, preds = train.run_fold(
+        info, a, k, a.seed, None, model_factory=model_factory, head_groups=head_groups
+    )
     require(set(preds) == {t for t, _ in job_cells(tasks, j)}, "P0 incomplete")
     out = {}
     for n, d in preds.items():

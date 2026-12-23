@@ -419,10 +419,7 @@ def eval_fold(ti, te_idx, out, tr_idx):
     y = ti.y[te_idx]
     d = {}
     if ti.clf:
-        o = out.numpy()
-        if o.shape[1] > ti.n_classes:
-            o = o[:, : ti.n_classes]
-        P = softmax(o.astype(np.float64))
+        P = softmax(out.numpy())[:, : ti.n_classes]
         p = P.argmax(1)
         d["acc"] = float((p == y).mean())
         d["bal"] = bal_acc(y, p)
@@ -443,7 +440,9 @@ def eval_fold(ti, te_idx, out, tr_idx):
     return d
 
 
-def run_fold(tinfo, args, k, seed, fold_models_dir, model_factory=None):
+def run_fold(
+    tinfo, args, k, seed, fold_models_dir, model_factory=None, head_groups=None
+):
     torch.manual_seed(seed)
     np.random.seed(seed)
     rng = np.random.default_rng(seed)
@@ -474,7 +473,12 @@ def run_fold(tinfo, args, k, seed, fold_models_dir, model_factory=None):
         for g in gnames:
             ts = [tinfo[n] for n in tinfo if tinfo[n].name.rsplit("_", 1)[0] == g]
             n_out.append(max(t.n_classes for t in ts) if ts[0].clf else 1)
-        hid = {n: gidx[tinfo[n].name.rsplit("_", 1)[0]] for n in tinfo}
+        groups = (
+            head_groups
+            if head_groups is not None
+            else {n: tinfo[n].name.rsplit("_", 1)[0] for n in tinfo}
+        )
+        hid = {n: gidx[groups[n]] for n in tinfo}
     else:
         n_out = [1]
         hid = {n: 0 for n in tinfo}
